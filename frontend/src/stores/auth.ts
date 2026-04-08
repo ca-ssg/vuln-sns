@@ -48,11 +48,10 @@ export const useAuthStore = defineStore('auth', () => {
 
   const login = async (id: string, password: string): Promise<boolean> => {
     try {
-      console.log('Attempting login with:', { id, password })
+      console.log('Attempting login for user:', id)
       const response = await axiosInstance.post('/login', { user_id: id, password })
 
       const data = response.data
-      console.log('Login response:', data)
       
       if (!data.token || !data.user) {
         console.error('Invalid login response:', data)

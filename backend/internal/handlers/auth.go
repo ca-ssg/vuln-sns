@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
 	"net/http"
 
@@ -25,12 +24,10 @@ func (h *Handler) Login(c *gin.Context) {
 
 	// データベースでユーザーの存在確認とパスワード検証
 	var user models.User
-	// 脆弱なSQLクエリ（SQLインジェクションの可能性あり）
-	query := fmt.Sprintf("SELECT id, nickname, avatar_data FROM users WHERE id = '%s' AND password = SHA2('%s', 256)",
-		credentials.UserID, credentials.Password)
-	log.Printf("Executing query: %s", query)
+	query := "SELECT id, nickname, avatar_data FROM users WHERE id = ? AND password = SHA2(?, 256)"
+	log.Printf("Executing login query for user_id=%s", credentials.UserID)
 
-	err := h.db.QueryRow(query).Scan(&user.ID, &user.Nickname, &user.AvatarData)
+	err := h.db.QueryRow(query, credentials.UserID, credentials.Password).Scan(&user.ID, &user.Nickname, &user.AvatarData)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			log.Printf("User not found or invalid password: %s", credentials.UserID)

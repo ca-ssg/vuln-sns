@@ -15,12 +15,12 @@ func Auth() gin.HandlerFunc {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Authorization header required"})
 			return
 		}
-		log.Printf("Auth header: %s", authHeader)
+		log.Printf("Authorization header received")
 
 		// Intentionally simple token validation (userID_token format)
 		parts := strings.Split(authHeader, " ")
 		if len(parts) != 2 || parts[0] != "Bearer" {
-			log.Printf("Invalid token format: %s", authHeader)
+			log.Printf("Invalid token format")
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Invalid token format"})
 			return
 		}
@@ -30,7 +30,7 @@ func Auth() gin.HandlerFunc {
 		if strings.Contains(parts[1], "_token") {
 			tokenParts := strings.Split(parts[1], "_")
 			if len(tokenParts) != 2 || tokenParts[1] != "token" {
-				log.Printf("Invalid token format: %s", parts[1])
+				log.Printf("Invalid token format")
 				c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Invalid token format"})
 				return
 			}

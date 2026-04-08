@@ -54,7 +54,7 @@ func main() {
 	if dsn == "" {
 		dsn = "root:password@tcp(db:3306)/vuln_app?parseTime=true&multiStatements=true&charset=utf8mb4"
 	}
-	log.Printf("Connecting to database with DSN: %s", dsn)
+	log.Printf("Connecting to database")
 	for i := 0; i < maxRetries; i++ {
 		db, err = sql.Open("mysql", dsn)
 		if err == nil {
@@ -85,7 +85,7 @@ func main() {
 
 	// Public routes
 	r.GET("/api/search", func(c *gin.Context) {
-		log.Printf("Search endpoint hit with URL: %s", c.Request.URL.String())
+		log.Printf("Search endpoint hit: path=%s has_query=%t", c.Request.URL.Path, c.Request.URL.RawQuery != "")
 		handler.SearchByHashtag(c)
 	})
 	r.GET("/api/posts", handler.GetPosts)
